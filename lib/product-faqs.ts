@@ -19,12 +19,12 @@ const portableOxygenConcentrator: FAQ[] = [
   {
     question: 'How long does the battery last on a single charge?',
     answer:
-      'Because the JAY-1000P is a battery operated oxygen concentrator, its backup time depends on your pulse flow setting. On a single battery you get approximately 5 hours at Flow 1, 3 hours 50 minutes at Flow 2, 3 hours at Flow 3, 2 hours at Flow 4 and 1 hour 40 minutes at Flow 5. Two batteries are included in the box, which doubles these timings — up to about 10 hours at Flow Setting 1. Values are approximate and vary with usage pattern and battery age.',
+      'Because the JAY-1000P is a battery operated oxygen concentrator, its backup time depends on your pulse flow setting. On a single battery you get approximately 5 hours at Flow 1, 3 hours 50 minutes at Flow 2, 3 hours at Flow 3, 2 hours at Flow 4 and 1 hour 40 minutes at Flow 5. The JAY-1000P is available with a single battery or with double batteries — the double battery option doubles these timings, giving up to about 10 hours at Flow Setting 1. Values are approximate and vary with usage pattern and battery age.',
   },
   {
     question: 'Is it a rechargeable oxygen concentrator? How long does charging take?',
     answer:
-      'Yes, the JAY-1000P is a fully rechargeable oxygen concentrator. Each lithium-ion battery takes approximately 2 hours for a full charge. Two rechargeable batteries are supplied in the box, so you can keep one charging while the other is in use. The unit can also be run directly from the AC adapter at home or from the DC car charger while driving.',
+      'Yes, the JAY-1000P is a fully rechargeable oxygen concentrator. Each lithium-ion battery takes approximately 2 hours for a full charge. With the double battery option you get two rechargeable batteries, so you can keep one charging while the other is in use. The unit can also be run directly from the AC adapter at home or from the DC car charger while driving.',
   },
   {
     question: 'Can I use it while travelling by car, train or bus?',
@@ -54,7 +54,7 @@ const portableOxygenConcentrator: FAQ[] = [
   {
     question: 'What is included in the box?',
     answer:
-      'Every JAY-1000P ships with the concentrator unit, 2 rechargeable batteries, AC power adapter, DC car charger, nasal cannula, shoulder carry bag, 2 spare filters and the user manual. The warranty is provided by Sachdeva Medline, the exclusive importer for Longfian in India.',
+      'Every JAY-1000P ships with the concentrator unit, rechargeable batteries (1 or 2, as per the option chosen), AC power adapter, DC car charger, nasal cannula, shoulder carry bag, 2 spare filters and the user manual. The warranty is provided by Sachdeva Medline, the exclusive importer for Longfian in India.',
   },
   {
     question: 'What warranty and after-sales service do I get?',

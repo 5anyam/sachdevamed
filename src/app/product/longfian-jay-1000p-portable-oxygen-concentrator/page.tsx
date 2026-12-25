@@ -5,7 +5,7 @@ import { getReviewStats } from '../../../../lib/product-reviews';
 
 const TITLE = 'Longfian JAY-1000P Portable Oxygen Concentrator | FDA & FAA Approved | Sachdeva Medline';
 const DESCRIPTION =
-  'Buy Longfian JAY-1000P portable oxygen concentrator in India at ₹95,000. 1.98 kg, FDA cleared, FAA approved for flights, CDSCO registered. 93%±3% pure oxygen, upto 10-hour battery (2 batteries included). Exclusive importer — Sachdeva Medline. Free pan-India delivery. 2-year warranty.';
+  'Buy Longfian JAY-1000P portable oxygen concentrator in India at ₹95,000. 1.98 kg, FDA cleared, FAA approved for flights, CDSCO registered. 93%±3% pure oxygen, single or double battery options (up to 10 hours backup). Exclusive importer — Sachdeva Medline. Free pan-India delivery. 2-year warranty.';
 const CANONICAL = 'https://sachdevamedline.com/product/longfian-jay-1000p-portable-oxygen-concentrator';
 const IMAGE = 'https://sachdevamedline.com/products/jay-1000p/main.jpg';
 const PRICE = '95000';
@@ -53,10 +53,10 @@ const jsonLd = {
   description:
     'FDA cleared, FAA approved, CDSCO registered portable oxygen concentrator. 1.98 kg, 93%±3% oxygen purity, up to 10 hours battery. CE and ISO certified.',
   image: [
-    'https://sachdevamedline.com/products/jay-1000p/main.jpg',
-    'https://sachdevamedline.com/products/jay-1000p/lightweight.jpg',
-    'https://sachdevamedline.com/products/jay-1000p/flights-travel.jpg',
-    'https://sachdevamedline.com/products/jay-1000p/features.jpg',
+    'https://sachdevamedline.com/products/jay-1000p/hero.jpg',
+    'https://sachdevamedline.com/products/jay-1000p/battery-options.jpg',
+    'https://sachdevamedline.com/products/jay-1000p/in-the-box-double.jpg',
+    'https://sachdevamedline.com/products/jay-1000p/warranty.jpg',
   ],
   url: CANONICAL,
   sku: 'SM-JAY1000P',

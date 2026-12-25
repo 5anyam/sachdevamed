@@ -18,25 +18,82 @@ const GREY = '#6B7280';
 const DARK = '#0F1117';
 const BG   = '#F8F9FA';
 
-const PRICE = 95000;
-const MRP   = 149000;
-const DISC  = Math.round(((MRP - PRICE) / MRP) * 100);
 const PID   = 4;
 const PNAME = 'Longfian JAY-1000P';
 const PSLUG = 'longfian-jay-1000p-portable-oxygen-concentrator';
 const FAA_REPORT = '/docs/longfian-jay-1000p-faa-test-report.pdf';
 
-const GALLERY = [
-  '/products/jay-1000p/main.jpg',
+/* ─── battery variations ──────────────────────────────────────
+   Single vs Double battery. Everything that differs between the two lives here:
+   price, WooCommerce product id, gallery image 3 and the battery wording.
+   The single option stays hidden on the live site until its price and
+   WooCommerce product id are filled in (it shows in `next dev` for preview). */
+type VariantKey = 'single' | 'double';
+interface Variant {
+  label: string;
+  wooId: number | null;   // WooCommerce product id sent with the order
+  price: number | null;
+  mrp: number | null;
+  image3: string;         // "In the Box" image (new image 3) — differs per variation
+  tag: string;            // tag under the price
+  icon: string;
+  highlight: string;      // highlights box line
+  inBox: string;          // "comes with …" note
+  benefitTitle: string;
+  benefitSub: string;
+  tableNote: string;
+}
+const VARIANTS: Record<VariantKey, Variant> = {
+  double: {
+    label: 'Double Battery',
+    wooId: PID, price: 95000, mrp: 149000,
+    image3: '/products/jay-1000p/in-the-box-double.jpg',
+    tag: 'With Double Batteries',
+    icon: '🔋🔋',
+    highlight: '2 Batteries Included in the Box',
+    inBox: '2 rechargeable batteries',
+    benefitTitle: 'Up to 10 Hours of Total Combined Battery Backup',
+    benefitSub: 'Comes with 2 rechargeable lithium-ion batteries.',
+    tableNote: 'Two batteries are included in the box.',
+  },
+  single: {
+    label: 'Single Battery',
+    wooId: null, price: null, mrp: null,          // TODO: fill in before going live
+    image3: '/products/jay-1000p/in-the-box-single.jpg',
+    tag: 'With Single Battery',
+    icon: '🔋',
+    highlight: 'Single Battery Included in the Box',
+    inBox: '1 rechargeable battery',
+    benefitTitle: 'Up to 5 Hours of Battery Backup',
+    benefitSub: 'Comes with 1 rechargeable lithium-ion battery.',
+    tableNote: 'One battery is included in the box.',
+  },
+};
+const SINGLE_ENABLED =
+  process.env.NODE_ENV !== 'production' ||
+  (VARIANTS.single.price !== null && VARIANTS.single.wooId !== null);
+
+const BATTERY_ROWS = [
+  ['1', '5 h 00 min', '10 h 00 min'],
+  ['2', '3 h 50 min', '7 h 40 min'],
+  ['3', '3 h 00 min', '6 h 00 min'],
+  ['4', '2 h 00 min', '4 h 00 min'],
+  ['5', '1 h 40 min', '3 h 20 min'],
+];
+
+/* Client's new 5-image set (Drive, Dec 2026) replaces slots 1, 4, 6, 7 and 10,
+   in this order: hero → battery options → in the box (per variation) → warranty → life changer. */
+const galleryFor = (v: Variant) => [
+  '/products/jay-1000p/hero.jpg',
   '/products/jay-1000p/lightweight.jpg',
   '/products/jay-1000p/flights-travel.jpg',
-  '/products/jay-1000p/features.jpg',
+  '/products/jay-1000p/battery-options.jpg',
   '/products/jay-1000p/fly-with-confidence.jpg',
-  '/products/jay-1000p/suitable-for.jpg',
-  '/products/jay-1000p/battery-backup.jpg',
+  v.image3,
+  '/products/jay-1000p/warranty.jpg',
   '/products/jay-1000p/on-grass.jpg',
   '/products/jay-1000p/emergencies.jpg',
-  '/products/jay-1000p/in-the-box.jpg',
+  '/products/jay-1000p/life-changer.jpg',
 ];
 
 
@@ -54,7 +111,7 @@ function StarRow({ r }: { r: number }) {
 
 /* Auto-advances every 6s. Hovering pauses it; once the visitor taps or clicks the
    gallery it stops for good and stays on the image they chose. */
-function Gallery() {
+function Gallery({ images }: { images: string[] }) {
   const [main, setMain] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const stoppedRef = useRef(false);
@@ -65,7 +122,7 @@ function Gallery() {
   const startTimer = () => {
     stopTimer();
     if (stoppedRef.current) return;
-    timerRef.current = setInterval(() => setMain(m => (m + 1) % GALLERY.length), 6000);
+    timerRef.current = setInterval(() => setMain(m => (m + 1) % images.length), 6000);
   };
   useEffect(() => {
     startTimer();
@@ -75,17 +132,17 @@ function Gallery() {
   const pick = (i: number) => { hold(); setMain(i); };
   return (
     <div>
-      {/* 970×600 landscape frame — all gallery images share this ratio, so no letterboxing */}
-      <div onPointerDown={hold} onMouseEnter={stopTimer} onMouseLeave={startTimer} style={{ position: 'relative', width: '100%', paddingBottom: '61.86%', background: '#fff', borderRadius: 14, overflow: 'hidden', border: '2px solid #E5E7EB', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
-        {GALLERY.map((src, i) => (
-          <div key={src} style={{ position: 'absolute', inset: 8, opacity: main === i ? 1 : 0, transition: 'opacity 0.15s ease', pointerEvents: 'none' }}>
+      {/* square frame — the gallery mixes landscape and portrait images */}
+      <div onPointerDown={hold} onMouseEnter={stopTimer} onMouseLeave={startTimer} style={{ position: 'relative', width: '100%', paddingBottom: '100%', background: '#fff', borderRadius: 14, overflow: 'hidden', border: '2px solid #E5E7EB', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
+        {images.map((src, i) => (
+          <div key={`${i}-${src}`} style={{ position: 'absolute', inset: 8, opacity: main === i ? 1 : 0, transition: 'opacity 0.15s ease', pointerEvents: 'none' }}>
             <Image src={src} alt={i === 0 ? PNAME : `${PNAME} — feature ${i}`} fill style={{ objectFit: 'contain' }} sizes="(max-width:768px) 100vw, 50vw" priority={i === 0} />
           </div>
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8, marginTop: 10 }}>
-        {GALLERY.map((src, i) => (
-          <button key={i} onClick={() => pick(i)} style={{ display: 'block', position: 'relative', width: '100%', paddingTop: '61.86%', border: `2px solid ${i === main ? ACC : '#E5E7EB'}`, borderRadius: 8, overflow: 'hidden', opacity: i === main ? 1 : 0.6, cursor: 'pointer', background: '#fff', transition: 'all 0.2s' }}>
+        {images.map((src, i) => (
+          <button key={i} onClick={() => pick(i)} style={{ display: 'block', position: 'relative', width: '100%', paddingTop: '100%', border: `2px solid ${i === main ? ACC : '#E5E7EB'}`, borderRadius: 8, overflow: 'hidden', opacity: i === main ? 1 : 0.6, cursor: 'pointer', background: '#fff', transition: 'all 0.2s' }}>
             <div style={{ position: 'absolute', inset: 4 }}>
               <Image src={src} alt="" fill style={{ objectFit: 'contain' }} sizes="120px" />
             </div>
@@ -299,17 +356,25 @@ export default function Jay1000PClient() {
   const [buying, setBuying] = useState(false);
   const reviewsRef = useRef<HTMLDivElement>(null);
   const reviewStats = getReviewStats(PID);
+  const [variantKey, setVariantKey] = useState<VariantKey>('double');
+  const V = VARIANTS[variantKey];
+  // Until the single option has its own price, it falls back to the double price so nothing breaks in preview.
+  const PRICE = V.price ?? VARIANTS.double.price!;
+  const MRP   = V.mrp   ?? VARIANTS.double.mrp!;
+  const DISC  = Math.round(((MRP - PRICE) / MRP) * 100);
+  const gallery = galleryFor(V);
+  const isSingle = variantKey === 'single';
 
   const cartItem = {
-    id: PID, name: PNAME,
+    id: V.wooId ?? PID, name: `${PNAME} (${V.label})`,
     price: PRICE.toString(), regular_price: MRP.toString(),
-    images: GALLERY.map(src => ({ src })),
+    images: gallery.map(src => ({ src })),
   };
 
   const doAdd = () => {
     setAdding(true);
     addToCart(cartItem);
-    toast({ title: 'Added to Cart', description: `${PNAME} added to your cart.` });
+    toast({ title: 'Added to Cart', description: `${cartItem.name} added to your cart.` });
     setTimeout(() => setAdding(false), 600);
   };
   const doBuy = () => { setBuying(true); addToCart(cartItem); router.push('/checkout'); };
@@ -344,7 +409,7 @@ export default function Jay1000PClient() {
 
           {/* sticky gallery */}
           <div className="hero-gallery" style={{ position: 'sticky', top: 88, alignSelf: 'start' }}>
-            <Gallery />
+            <Gallery images={gallery} />
           </div>
 
           {/* product info */}
@@ -382,7 +447,7 @@ export default function Jay1000PClient() {
                 {[
                   { icon: '✈️', title: 'FAA Approved',                    sub: 'Can be taken on any flight' },
                   { icon: '⚖️', title: '1.98 kg',                        sub: 'Ultra-Lightweight' },
-                  { icon: '🔋🔋', title: '2 Batteries Included in the Box', sub: null },
+                  { icon: V.icon, title: V.highlight, sub: null },
                 ].map((h, i, arr) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '11px 2px', borderBottom: i < arr.length - 1 ? '1px solid rgba(45,55,72,0.12)' : 'none' }}>
                     <span style={{ fontSize: 18, flexShrink: 0, minWidth: 26, whiteSpace: 'nowrap', textAlign: 'center', marginTop: 1 }}>{h.icon}</span>
@@ -399,7 +464,7 @@ export default function Jay1000PClient() {
                   '*Pulse dose model with settings from 1 to 5 as per the patient\'s requirement',
                   '*93% ± 3% oxygen concentration at all flow settings',
                   '*Only 1.98 kg — lighter than most laptops, fits in the air-vented shoulder bag',
-                  '*Comes with a car charger, 2 spare filters, all standard accessories and 2 rechargeable batteries',
+                  `*Comes with a car charger, 2 spare filters, all standard accessories and ${V.inBox}`,
                 ].map((line, i) => (
                   <p key={i} style={{ fontSize: 11, color: '#374151', lineHeight: 1.65, marginBottom: i < 4 ? 2 : 0 }}>{line}</p>
                 ))}
@@ -411,6 +476,31 @@ export default function Jay1000PClient() {
               The lightest and most affordable FAA (flight) approved portable oxygen concentrator available in India
             </p>
 
+            {/* battery variation selector */}
+            {SINGLE_ENABLED && (
+              <div style={{ marginBottom: 20 }}>
+                <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: GREY, marginBottom: 8 }}>
+                  Choose Battery Option
+                </p>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                  {(['single', 'double'] as VariantKey[]).map(k => {
+                    const opt = VARIANTS[k];
+                    const on = k === variantKey;
+                    return (
+                      <button key={k} onClick={() => setVariantKey(k)} aria-pressed={on}
+                        style={{ padding: '12px 10px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center', background: on ? DARK : '#fff', color: on ? '#fff' : DARK, border: `2px solid ${on ? DARK : '#CBD5E0'}`, transition: 'all 0.15s' }}>
+                        <span style={{ display: 'block', fontSize: 18, lineHeight: 1 }}>{opt.icon}</span>
+                        <span style={{ display: 'block', fontSize: 13, fontWeight: 800, marginTop: 6 }}>{opt.label}</span>
+                        {opt.price !== null && (
+                          <span style={{ display: 'block', fontSize: 12, fontWeight: 600, marginTop: 2, opacity: 0.75 }}>₹{opt.price.toLocaleString('en-IN')}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* price */}
             <div style={{ marginBottom: 24, paddingBottom: 24, borderBottom: '2px solid #E5E7EB' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 6 }}>
@@ -421,7 +511,7 @@ export default function Jay1000PClient() {
                 </span>
               </div>
               <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, color: ACC, background: 'rgba(45,55,72,0.08)', border: `1.5px solid ${ACC}`, borderRadius: 5, padding: '4px 10px', marginBottom: 6, letterSpacing: '0.04em' }}>
-                With Double Batteries
+                {V.tag}
               </span>
               <p style={{ fontSize: 11, color: GREY, fontWeight: 500, letterSpacing: '0.04em' }}>
                 Incl. of all taxes &nbsp;·&nbsp; MRP ₹{MRP.toLocaleString('en-IN')} &nbsp;·&nbsp; Save ₹{(MRP - PRICE).toLocaleString('en-IN')}
@@ -549,9 +639,9 @@ export default function Jay1000PClient() {
             </BenefitCard>
 
             <BenefitCard>
-              <div style={{ fontSize: 28, marginBottom: 12 }}>🔋🔋</div>
-              <h3 style={{ fontSize: 15, fontWeight: 800, color: DARK, marginBottom: 6 }}>Up to 10 Hours of Total Combined Battery Backup</h3>
-              <p style={{ fontSize: 13, color: GREY, lineHeight: 1.7 }}>Comes with 2 rechargeable lithium-ion batteries.</p>
+              <div style={{ fontSize: 28, marginBottom: 12 }}>{V.icon}</div>
+              <h3 style={{ fontSize: 15, fontWeight: 800, color: DARK, marginBottom: 6 }}>{V.benefitTitle}</h3>
+              <p style={{ fontSize: 13, color: GREY, lineHeight: 1.7 }}>{V.benefitSub}</p>
               <p style={{ fontSize: 11, color: GREY, lineHeight: 1.5, marginTop: 6, fontStyle: 'italic' }}>(Battery backup time varies as per flow settings)</p>
             </BenefitCard>
 
@@ -595,35 +685,31 @@ export default function Jay1000PClient() {
           <div style={{ textAlign: 'center', marginBottom: 40 }}>
             <H2 light>BATTERY BACKUP TIME</H2>
             <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)', lineHeight: 1.8 }}>
-              Backup time varies with the pulse flow setting.<br />Two batteries are included in the box.
+              Backup time varies with the pulse flow setting.<br />{V.tableNote}
             </p>
           </div>
           <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.12)' }}>
             {/* header row */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', background: ACC }}>
-              {['Pulse Setting', 'Single Battery', 'Double Battery'].map((h, i) => (
+            <div style={{ display: 'grid', gridTemplateColumns: isSingle ? '1fr 1fr' : '1fr 1fr 1fr', background: ACC }}>
+              {(isSingle ? ['Pulse Setting', 'Backup Time'] : ['Pulse Setting', 'Single Battery', 'Double Battery']).map((h, i) => (
                 <div key={i} style={{ padding: '13px 18px', textAlign: 'center' }}>
                   <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>{h}</span>
                 </div>
               ))}
             </div>
-            {[
-              ['1', '5 h 00 min', '10 h 00 min'],
-              ['2', '3 h 50 min', '7 h 40 min'],
-              ['3', '3 h 00 min', '6 h 00 min'],
-              ['4', '2 h 00 min', '4 h 00 min'],
-              ['5', '1 h 40 min', '3 h 20 min'],
-            ].map(([setting, single, double_], i) => (
-              <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', background: i % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+            {BATTERY_ROWS.map(([setting, single, double_], i) => (
+              <div key={i} style={{ display: 'grid', gridTemplateColumns: isSingle ? '1fr 1fr' : '1fr 1fr 1fr', background: i % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
                 <div style={{ padding: '14px 18px', textAlign: 'center' }}>
                   <span style={{ fontSize: 15, fontWeight: 900, color: '#fff' }}>{setting}</span>
                 </div>
                 <div style={{ padding: '14px 18px', textAlign: 'center', borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
-                  <span style={{ fontSize: 14, fontWeight: 600, color: 'rgba(255,255,255,0.7)' }}>{single}</span>
+                  <span style={{ fontSize: 14, fontWeight: isSingle ? 700 : 600, color: isSingle ? '#fff' : 'rgba(255,255,255,0.7)' }}>{single}</span>
                 </div>
-                <div style={{ padding: '14px 18px', textAlign: 'center', borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{double_}</span>
-                </div>
+                {!isSingle && (
+                  <div style={{ padding: '14px 18px', textAlign: 'center', borderLeft: '1px solid rgba(255,255,255,0.07)' }}>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>{double_}</span>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -739,8 +825,8 @@ export default function Jay1000PClient() {
             <H2>WHAT&apos;S IN THE BOX</H2>
           </div>
           <div style={{ maxWidth: 960, margin: '0 auto' }}>
-            <div style={{ position: 'relative', width: '100%', paddingBottom: '61.86%', borderRadius: 14, overflow: 'hidden', border: '1.5px solid #E5E7EB', background: '#fff', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
-              <Image src="/products/jay-1000p/in-the-box.jpg" alt="What's in the box — Longfian JAY-1000P" fill style={{ objectFit: 'cover' }} sizes="(max-width:768px) 100vw, 960px" />
+            <div style={{ position: 'relative', width: '100%', paddingBottom: isSingle ? '96.5%' : '75%', borderRadius: 14, overflow: 'hidden', border: '1.5px solid #E5E7EB', background: '#fff', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
+              <Image src={V.image3} alt={`What's in the box — ${PNAME} (${V.label})`} fill style={{ objectFit: 'contain' }} sizes="(max-width:768px) 100vw, 960px" />
             </div>
           </div>
         </div>
