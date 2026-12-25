@@ -7,6 +7,11 @@ export type Product = {
   price: string;
   regular_price: string;
   images: { src: string }[];
+  /** WooCommerce product id for the order, when `id` is only a cart line key
+      (one product sold in several variations, e.g. battery option). Defaults to id. */
+  wooProductId?: number;
+  /** Shown on the WooCommerce order line, e.g. { Battery: 'Single Battery' }. */
+  variation?: Record<string, string>;
 };
 
 export type CartItem = Product & { quantity: number };

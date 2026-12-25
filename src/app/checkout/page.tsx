@@ -236,8 +236,11 @@ export default function Checkout() {
           country: 'IN',
         },
         line_items: items.map((item) => ({
-          product_id: item.id,
+          product_id: item.wooProductId ?? item.id,
           quantity: item.quantity,
+          ...(item.variation
+            ? { meta_data: Object.entries(item.variation).map(([key, value]) => ({ key, value })) }
+            : {}),
         })),
         shipping_lines:
           delivery > 0

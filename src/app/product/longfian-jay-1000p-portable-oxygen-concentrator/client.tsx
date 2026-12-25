@@ -25,19 +25,20 @@ const FAA_REPORT = '/docs/longfian-jay-1000p-faa-test-report.pdf';
 
 /* ─── battery variations ──────────────────────────────────────
    Single vs Double battery. Everything that differs between the two lives here:
-   price, WooCommerce product id, gallery image 3 and the battery wording.
-   The single option stays hidden on the live site until its price and
-   WooCommerce product id are filled in (it shows in `next dev` for preview). */
+   price, cart line id, the "In the Box" image and the battery wording.
+   Both options are ordered as WooCommerce product PID; the chosen battery
+   option goes on the order line as meta ("Battery: Single Battery"). */
 type VariantKey = 'single' | 'double';
 interface Variant {
   label: string;
-  wooId: number | null;   // WooCommerce product id sent with the order
-  price: number | null;
-  mrp: number | null;
+  cartId: number;         // cart line key — must differ per option
+  price: number;
+  mrp: number;
   image3: string;         // "In the Box" image (new image 3) — differs per variation
   tag: string;            // tag under the price
   icon: string;
   highlight: string;      // highlights box line
+  highlightSub: string;   // backup time under it
   inBox: string;          // "comes with …" note
   benefitTitle: string;
   benefitSub: string;
@@ -46,11 +47,12 @@ interface Variant {
 const VARIANTS: Record<VariantKey, Variant> = {
   double: {
     label: 'Double Battery',
-    wooId: PID, price: 95000, mrp: 149000,
+    cartId: PID, price: 95000, mrp: 149000,
     image3: '/products/jay-1000p/in-the-box-double.jpg',
     tag: 'With Double Batteries',
     icon: '🔋🔋',
     highlight: '2 Batteries Included in the Box',
+    highlightSub: 'Up to 10 hours backup (Flow 1) · 3 h 20 min at Flow 5',
     inBox: '2 rechargeable batteries',
     benefitTitle: 'Up to 10 Hours of Total Combined Battery Backup',
     benefitSub: 'Comes with 2 rechargeable lithium-ion batteries.',
@@ -58,20 +60,18 @@ const VARIANTS: Record<VariantKey, Variant> = {
   },
   single: {
     label: 'Single Battery',
-    wooId: null, price: null, mrp: null,          // TODO: fill in before going live
+    cartId: 4001, price: 85000, mrp: 139000,      // ₹10k less than double (client, Dec 2026)
     image3: '/products/jay-1000p/in-the-box-single.jpg',
     tag: 'With Single Battery',
     icon: '🔋',
     highlight: 'Single Battery Included in the Box',
+    highlightSub: 'Up to 5 hours backup (Flow 1) · 1 h 40 min at Flow 5',
     inBox: '1 rechargeable battery',
     benefitTitle: 'Up to 5 Hours of Battery Backup',
     benefitSub: 'Comes with 1 rechargeable lithium-ion battery.',
     tableNote: 'One battery is included in the box.',
   },
 };
-const SINGLE_ENABLED =
-  process.env.NODE_ENV !== 'production' ||
-  (VARIANTS.single.price !== null && VARIANTS.single.wooId !== null);
 
 const BATTERY_ROWS = [
   ['1', '5 h 00 min', '10 h 00 min'],
@@ -358,15 +358,15 @@ export default function Jay1000PClient() {
   const reviewStats = getReviewStats(PID);
   const [variantKey, setVariantKey] = useState<VariantKey>('double');
   const V = VARIANTS[variantKey];
-  // Until the single option has its own price, it falls back to the double price so nothing breaks in preview.
-  const PRICE = V.price ?? VARIANTS.double.price!;
-  const MRP   = V.mrp   ?? VARIANTS.double.mrp!;
+  const PRICE = V.price;
+  const MRP   = V.mrp;
   const DISC  = Math.round(((MRP - PRICE) / MRP) * 100);
   const gallery = galleryFor(V);
   const isSingle = variantKey === 'single';
 
   const cartItem = {
-    id: V.wooId ?? PID, name: `${PNAME} (${V.label})`,
+    id: V.cartId, wooProductId: PID, variation: { Battery: V.label },
+    name: `${PNAME} (${V.label})`,
     price: PRICE.toString(), regular_price: MRP.toString(),
     images: gallery.map(src => ({ src })),
   };
@@ -447,7 +447,7 @@ export default function Jay1000PClient() {
                 {[
                   { icon: '✈️', title: 'FAA Approved',                    sub: 'Can be taken on any flight' },
                   { icon: '⚖️', title: '1.98 kg',                        sub: 'Ultra-Lightweight' },
-                  { icon: V.icon, title: V.highlight, sub: null },
+                  { icon: V.icon, title: V.highlight, sub: V.highlightSub },
                 ].map((h, i, arr) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '11px 2px', borderBottom: i < arr.length - 1 ? '1px solid rgba(45,55,72,0.12)' : 'none' }}>
                     <span style={{ fontSize: 18, flexShrink: 0, minWidth: 26, whiteSpace: 'nowrap', textAlign: 'center', marginTop: 1 }}>{h.icon}</span>
@@ -477,8 +477,7 @@ export default function Jay1000PClient() {
             </p>
 
             {/* battery variation selector */}
-            {SINGLE_ENABLED && (
-              <div style={{ marginBottom: 20 }}>
+            <div style={{ marginBottom: 20 }}>
                 <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: GREY, marginBottom: 8 }}>
                   Choose Battery Option
                 </p>
@@ -491,15 +490,13 @@ export default function Jay1000PClient() {
                         style={{ padding: '12px 10px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center', background: on ? DARK : '#fff', color: on ? '#fff' : DARK, border: `2px solid ${on ? DARK : '#CBD5E0'}`, transition: 'all 0.15s' }}>
                         <span style={{ display: 'block', fontSize: 18, lineHeight: 1 }}>{opt.icon}</span>
                         <span style={{ display: 'block', fontSize: 13, fontWeight: 800, marginTop: 6 }}>{opt.label}</span>
-                        {opt.price !== null && (
-                          <span style={{ display: 'block', fontSize: 12, fontWeight: 600, marginTop: 2, opacity: 0.75 }}>₹{opt.price.toLocaleString('en-IN')}</span>
-                        )}
+                        <span style={{ display: 'block', fontSize: 12, fontWeight: 600, marginTop: 2, opacity: 0.75 }}>₹{opt.price.toLocaleString('en-IN')}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
-            )}
+            
 
             {/* price */}
             <div style={{ marginBottom: 24, paddingBottom: 24, borderBottom: '2px solid #E5E7EB' }}>

@@ -5,10 +5,10 @@ import { getReviewStats } from '../../../../lib/product-reviews';
 
 const TITLE = 'Longfian JAY-1000P Portable Oxygen Concentrator | FDA & FAA Approved | Sachdeva Medline';
 const DESCRIPTION =
-  'Buy Longfian JAY-1000P portable oxygen concentrator in India at ₹95,000. 1.98 kg, FDA cleared, FAA approved for flights, CDSCO registered. 93%±3% pure oxygen, single or double battery options (up to 10 hours backup). Exclusive importer — Sachdeva Medline. Free pan-India delivery. 2-year warranty.';
+  'Buy Longfian JAY-1000P portable oxygen concentrator in India from ₹85,000 (single battery) or ₹95,000 (double battery). 1.98 kg, FDA cleared, FAA approved for flights, CDSCO registered. 93%±3% pure oxygen, single or double battery options (up to 10 hours backup). Exclusive importer — Sachdeva Medline. Free pan-India delivery. 2-year warranty.';
 const CANONICAL = 'https://sachdevamedline.com/product/longfian-jay-1000p-portable-oxygen-concentrator';
 const IMAGE = 'https://sachdevamedline.com/products/jay-1000p/main.jpg';
-const PRICE = '95000';
+const PRICE = '85000'; // lowest option (single battery); double battery is ₹95,000
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -89,7 +89,7 @@ const jsonLd = {
     url: CANONICAL,
     priceCurrency: 'INR',
     price: PRICE,
-    priceValidUntil: '2026-12-31',
+    priceValidUntil: '2027-12-31',
     itemCondition: 'https://schema.org/NewCondition',
     availability: 'https://schema.org/InStock',
     seller: { '@type': 'Organization', name: 'Sachdeva Medline' },
