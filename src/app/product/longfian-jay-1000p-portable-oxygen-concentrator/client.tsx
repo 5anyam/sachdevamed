@@ -52,7 +52,7 @@ const VARIANTS: Record<VariantKey, Variant> = {
     tag: 'With Double Batteries',
     icon: '🔋🔋',
     highlight: '2 Batteries Included in the Box',
-    highlightSub: 'Up to 10 hours backup (Flow 1) · 3 h 20 min at Flow 5',
+    highlightSub: 'Up to 10 hours backup',
     inBox: '2 rechargeable batteries',
     benefitTitle: 'Up to 10 Hours of Total Combined Battery Backup',
     benefitSub: 'Comes with 2 rechargeable lithium-ion batteries.',
@@ -65,7 +65,7 @@ const VARIANTS: Record<VariantKey, Variant> = {
     tag: 'With Single Battery',
     icon: '🔋',
     highlight: 'Single Battery Included in the Box',
-    highlightSub: 'Up to 5 hours backup (Flow 1) · 1 h 40 min at Flow 5',
+    highlightSub: 'Up to 5 hours backup',
     inBox: '1 rechargeable battery',
     benefitTitle: 'Up to 5 Hours of Battery Backup',
     benefitSub: 'Comes with 1 rechargeable lithium-ion battery.',
@@ -83,6 +83,24 @@ const BATTERY_ROWS = [
 
 /* Order per client (Dec 2026): hero → battery options → in the box (per variation)
    → warranty → life changer, then the older lifestyle images. */
+/* Promo artwork below the buy box. The double set says "2 batteries / 10 hours" in the
+   artwork itself, so the single option shows the client's single-battery set from Drive. */
+type Promo = { src: string; w: number; h: number; alt: string };
+const PROMOS_DOUBLE: Promo[] = [
+  { src: '/products/jay-1000p/most-selling.jpeg', w: 1159, h: 1356, alt: 'Longfian JAY-1000P — Most selling portable oxygen concentrator in India' },
+  { src: '/products/jay-1000p/portable-pulse.jpeg', w: 1254, h: 1254, alt: 'Longfian JAY-1000P — Portable pulse oxygen concentrator' },
+  { src: '/products/jay-1000p/promo-1.jpeg', w: 1254, h: 1254, alt: 'Longfian JAY-1000P — More breath, more life' },
+  { src: '/products/jay-1000p/promo-2.jpeg', w: 1448, h: 1086, alt: 'Longfian JAY-1000P — Flight approved, travel light' },
+  { src: '/products/jay-1000p/promo-3.jpeg', w: 1122, h: 1402, alt: 'Longfian JAY-1000P — Makes life and travel easy' },
+];
+const PROMOS_SINGLE: Promo[] = [
+  { src: '/products/jay-1000p/hero.jpg', w: 1132, h: 1600, alt: 'Longfian JAY-1000P — Most selling portable oxygen concentrator in India' },
+  { src: '/products/jay-1000p/battery-options.jpg', w: 1132, h: 1600, alt: 'Longfian JAY-1000P — Single and double battery options' },
+  { src: '/products/jay-1000p/in-the-box-single.jpg', w: 1600, h: 1544, alt: 'Longfian JAY-1000P — In the box (single battery)' },
+  { src: '/products/jay-1000p/warranty.jpg', w: 1573, h: 1600, alt: 'Longfian JAY-1000P — Warranty and service centres' },
+  { src: '/products/jay-1000p/life-changer.jpg', w: 1297, h: 1600, alt: 'Longfian JAY-1000P — Breathe freely, live fully' },
+];
+
 const galleryFor = (v: Variant) => [
   '/products/jay-1000p/hero.jpg',
   '/products/jay-1000p/battery-options.jpg',
@@ -552,13 +570,7 @@ export default function Jay1000PClient() {
             {/* Promo artwork — the files have different aspect ratios and carry text to the
                 edges, so they share a width and keep their own heights rather than being cropped. */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 16 }}>
-              {[
-                { src: '/products/jay-1000p/most-selling.jpeg', w: 1159, h: 1356, alt: 'Longfian JAY-1000P — Most selling portable oxygen concentrator in India' },
-                { src: '/products/jay-1000p/portable-pulse.jpeg', w: 1254, h: 1254, alt: 'Longfian JAY-1000P — Portable pulse oxygen concentrator' },
-                { src: '/products/jay-1000p/promo-1.jpeg', w: 1254, h: 1254, alt: 'Longfian JAY-1000P — More breath, more life' },
-                { src: '/products/jay-1000p/promo-2.jpeg', w: 1448, h: 1086, alt: 'Longfian JAY-1000P — Flight approved, travel light' },
-                { src: '/products/jay-1000p/promo-3.jpeg', w: 1122, h: 1402, alt: 'Longfian JAY-1000P — Makes life and travel easy' },
-              ].map((p) => (
+              {(isSingle ? PROMOS_SINGLE : PROMOS_DOUBLE).map((p) => (
                 <Image key={p.src} src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width:900px) 100vw, 50vw" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 12, border: '1.5px solid #E5E7EB' }} />
               ))}
             </div>
