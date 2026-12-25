@@ -82,18 +82,18 @@ const BATTERY_ROWS = [
 ];
 
 /* Order per client (Dec 2026): hero → battery options → in the box (per variation)
-   → warranty, then the older lifestyle images, with life changer last. */
+   → warranty → life changer, then the older lifestyle images. */
 const galleryFor = (v: Variant) => [
   '/products/jay-1000p/hero.jpg',
   '/products/jay-1000p/battery-options.jpg',
   v.image3,
   '/products/jay-1000p/warranty.jpg',
+  '/products/jay-1000p/life-changer.jpg',
   '/products/jay-1000p/lightweight.jpg',
   '/products/jay-1000p/flights-travel.jpg',
   '/products/jay-1000p/fly-with-confidence.jpg',
   '/products/jay-1000p/on-grass.jpg',
   '/products/jay-1000p/emergencies.jpg',
-  '/products/jay-1000p/life-changer.jpg',
 ];
 
 
