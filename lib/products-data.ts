@@ -31,11 +31,11 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 1,
     slug: 'longfian-jay-5-5-litres-medical-grade-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5',
-    shortName: 'Oxygen Concentrator JAY-5',
+    name: 'LONGFIAN JAY-5 OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN JAY-5 OXYGEN CONCENTRATOR',
     tagline: '5 LPM medical-grade oxygen concentrator — reliable, quiet & 24/7 capable',
-    price: 24900,
-    regularPrice: 24900,
+    price: 28999, // Amazon listing price (Dec 2026)
+    regularPrice: 54999,
     images: [
       '/products/jay-5/01.jpg',
       '/products/jay-5/02.jpg',
@@ -63,11 +63,11 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 2,
     slug: 'longfian-jay-5aw-5-litres-medical-grade-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5AW',
-    shortName: 'Oxygen Concentrator JAY-5AW',
+    name: 'LONGFIAN JAY-5AW OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN JAY-5AW OXYGEN CONCENTRATOR',
     tagline: '5 LPM concentrator with built-in wheels & humidifier — mobility meets comfort',
-    price: 24900,
-    regularPrice: 24900,
+    price: 28999, // Amazon listing price (Dec 2026)
+    regularPrice: 54999,
     images: [
       '/products/jay-5aw/01.jpg',
       '/products/jay-5aw/02.jpg',
@@ -193,11 +193,11 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 5,
     slug: 'longfian-jay-5cw-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5CW',
-    shortName: 'Oxygen Concentrator JAY-5CW',
+    name: 'LONGFIAN JAY-5CW OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN JAY-5CW OXYGEN CONCENTRATOR',
     tagline: '5 LPM concentrator with nebulizer outlet and full lithium sieve beds — only 16 kg',
-    price: 0,
-    regularPrice: 0,
+    price: 29999, // Amazon listing price (Dec 2026)
+    regularPrice: 49000,
     images: [
       '/products/jay-5cw/03.jpg',
       '/products/jay-5cw/01.jpg',
@@ -226,11 +226,11 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 6,
     slug: 'longfian-jay-5hw-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5HW',
-    shortName: 'Oxygen Concentrator JAY-5HW',
+    name: 'LONGFIAN JAY-5HW OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN JAY-5HW OXYGEN CONCENTRATOR',
     tagline: '5 LPM concentrator with live purity display, inbuilt HEPA filter and nebuliser',
-    price: 0,
-    regularPrice: 0,
+    price: 29999, // Amazon listing price (Dec 2026)
+    regularPrice: 54999,
     images: [
       '/products/jay-5hw/05.jpg',
       '/products/jay-5hw/09.png',
@@ -260,11 +260,11 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 7,
     slug: 'longfian-b-1-oxygen-concentrator',
-    name: 'Longfian B-1',
-    shortName: 'Longfian B-1',
+    name: 'LONGFIAN B-1 OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN B-1 OXYGEN CONCENTRATOR',
     tagline: 'Compact 6.3 kg concentrator with 1–7 litre adjustable flow — just 90W',
-    price: 0,
-    regularPrice: 0,
+    price: 16999, // Amazon listing price (Dec 2026)
+    regularPrice: 19999,
     images: [
       '/products/b-1/card.jpg',
       '/products/b-1/08.jpg',
@@ -294,11 +294,11 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 8,
     slug: 'longfian-jay-3ew-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-3EW',
-    shortName: 'Oxygen Concentrator JAY-3EW',
+    name: 'LONGFIAN JAY-3EW OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN JAY-3EW OXYGEN CONCENTRATOR',
     tagline: 'Light weight 12 kg concentrator — 93% ± 3% oxygen from 1 to 3 litres, with nebuliser',
-    price: 0,
-    regularPrice: 0,
+    price: 24999, // Amazon listing price (Dec 2026)
+    regularPrice: 24999,
     images: ['/products/jay-3ew/01.jpg'],
     benefits: [
       '93% ± 3% oxygen concentration from 1 to 3 litres per minute',
@@ -321,8 +321,8 @@ export const PRODUCTS: StaticProduct[] = [
   {
     id: 9,
     slug: 'longfian-jay-10-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-10',
-    shortName: 'Oxygen Concentrator JAY-10',
+    name: 'LONGFIAN JAY-10 OXYGEN CONCENTRATOR',
+    shortName: 'LONGFIAN JAY-10 OXYGEN CONCENTRATOR',
     tagline: '10 litre dual flow concentrator — above 93% oxygen from 1 to 10 litres',
     price: 0,
     regularPrice: 0,
@@ -343,6 +343,106 @@ export const PRODUCTS: StaticProduct[] = [
       'Place on a flat surface with clear space around the air intake. Connect the nasal cannula, set the flow as prescribed by your doctor and switch on.',
     category: 'Oxygen Concentrator',
     badge: '10L',
+    capsules: 0,
+  },
+  {
+    id: 10,
+    slug: 'bmc-g2s-b30vt-bipap-machine',
+    name: 'BMC G2S B30VT BIPAP',
+    shortName: 'BMC G2S B30VT BIPAP',
+    tagline: "BiPAP machine for home (with CPAP function) \u2014 humidifier, full face mask, memory card, extra filter and carry bag included",
+    price: 22499, // Amazon listing price (Dec 2026)
+    regularPrice: 49999,
+    images: [
+      '/products/bmc-g2s-b30vt/01.jpg',
+      '/products/bmc-g2s-b30vt/02.jpg',
+      '/products/bmc-g2s-b30vt/03.jpg',
+    ],
+    benefits: [
+      "Bi-level Positive Airway Pressure - The G2S B30VT Bipap Machine is designed to provide non-invasive ventilation for patients with Obstructive Sleep Apnea and other Respiratory Insufficiency (COPD, ILD, etc.). Machine Function Modes - CPAP, S, T, S / T , Pressure 4-30 cm H2O",
+      "Integrated Humidifier: The device features a newly designed integrated humidifier for enhanced comfort during therapy.",
+      "Targeted Tidal Volume: The G2S B30VT allows for targeted tidal volume delivery, ensuring optimal respiratory support.",
+      "Professional Data Management: The device offers advanced data management capabilities / reports, enabling healthcare professionals to monitor and adjust therapy as needed. Real-time Display: The G2S B30VT provides a real-time display of parameter information, allowing for easy monitoring and adjustments.",
+      "3 Years Offsite Warranty by Sachdeva Medline. Very silent model - absolutely no disturbance.",
+    ],
+    ingredients: [
+      { name: "Modes", dose: "CPAP, S, T, S/T", benefit: "Bi-level and CPAP therapy" },
+      { name: "Pressure", dose: "4\u201330 cm H\u2082O", benefit: "Wide therapy range" },
+      { name: "Humidifier", dose: "Integrated", benefit: "Comfort during therapy" },
+      { name: "Warranty", dose: "3 Years", benefit: "By Sachdeva Medline" },
+    ],
+    howToUse:
+      "Fill the humidifier chamber with distilled water up to the mark, connect the tube and full face mask, and set the therapy mode and pressure as prescribed by your doctor. Do not move the machine while there is water in the humidifier.",
+    category: 'BiPAP Machine',
+    badge: 'BiPAP',
+    capsules: 0,
+  },
+  {
+    id: 11,
+    slug: 'bmc-g2s-b25vt-bipap-machine',
+    name: 'BMC G2S B25VT BIPAP',
+    shortName: 'BMC G2S B25VT BIPAP',
+    tagline: "BiPAP machine for home (with CPAP function) \u2014 humidifier, full face mask and carry bag included",
+    price: 20999, // Amazon listing price (Dec 2026)
+    regularPrice: 29999,
+    images: [
+      '/products/bmc-g2s-b25vt/01.jpg',
+      '/products/bmc-g2s-b25vt/02.jpg',
+      '/products/bmc-g2s-b25vt/03.jpg',
+      '/products/bmc-g2s-b25vt/04.jpg',
+    ],
+    benefits: [
+      "Bi-level Positive Airway Pressure - The G2S B25VT Bipap Machine is designed to provide non-invasive ventilation for patients with Obstructive Sleep Apnea and other Respiratory Insufficiency (COPD, ILD, etc.). Machine Function Modes - CPAP, S, T, S / T , Pressure 4-25 cm H2O",
+      "It comes with all accessories - tubing, full face mask, bag, humidifier, cord. Everything is already included. DO NOT MOVE BIPAP MACHINE WHEN WATER IS INSIDE HUMIDIFIER",
+      "Integrated Humidifier: The device features a newly designed integrated humidifier for enhanced comfort during therapy. Targeted Tidal Volume: The G2S B25VT allows for targeted tidal volume delivery, ensuring optimal respiratory support.",
+      "Professional Data Management: The device offers advanced data management capabilities, enabling healthcare professionals to monitor and adjust therapy as needed. Real-time Display: The G2S B25VT provides a real-time display of parameter information, allowing for easy monitoring and adjustments.",
+      "2 Years Offsite Warranty by Sachdeva Medline. Very silent model - absolutely no disturbance.",
+    ],
+    ingredients: [
+      { name: "Modes", dose: "CPAP, S, T, S/T", benefit: "Bi-level and CPAP therapy" },
+      { name: "Pressure", dose: "4\u201325 cm H\u2082O", benefit: "Therapy range" },
+      { name: "Humidifier", dose: "Integrated", benefit: "Comfort during therapy" },
+      { name: "Warranty", dose: "2 Years", benefit: "By Sachdeva Medline" },
+    ],
+    howToUse:
+      "Fill the humidifier chamber with distilled water up to the mark, connect the tube and full face mask, and set the therapy mode and pressure as prescribed by your doctor. Do not move the machine while there is water in the humidifier.",
+    category: 'BiPAP Machine',
+    badge: 'BiPAP',
+    capsules: 0,
+  },
+  {
+    id: 12,
+    slug: 'bmc-g2s-a20-auto-cpap-machine',
+    name: 'BMC G2S A20 AUTOCPAP',
+    shortName: 'BMC G2S A20 AUTOCPAP',
+    tagline: "Auto CPAP machine for home \u2014 humidifier, nasal mask (medium), tube, memory card, extra filter and carry bag included",
+    price: 17499, // Amazon listing price (Dec 2026)
+    regularPrice: 44999,
+    images: [
+      '/products/bmc-g2s-a20/01.jpg',
+      '/products/bmc-g2s-a20/02.jpg',
+      '/products/bmc-g2s-a20/03.jpg',
+      '/products/bmc-g2s-a20/04.jpg',
+      '/products/bmc-g2s-a20/05.jpg',
+    ],
+    benefits: [
+      "BMC G2S Auto Cpap Machine is designed with an integrated humidifier that makes it smaller, lighter and more user-friendly. Please do NOT tilt the machine when water is inside the humidifier.",
+      "Advanced sensor technology to automatically track respiratory condition. Pressure Range - 4 to 20cm H₂O | Sound level - 28dB",
+      "The Integrated H60 Heated Humidifier gives you extra comfort while adding just the right amount of humidity that you need throughout the night.",
+      "BMC G2S A20 Auto CPAP Machine comes with 2.4-inch color screen with user-friendly interface",
+      "Contents - Machine, Humidifier, N4 Mask (Medium), Hose, Adapter, Filter, Carry Bag, User Manual. Warranty - 2 Years by Sachdeva Medline",
+    ],
+    ingredients: [
+      { name: "Mode", dose: "Auto CPAP", benefit: "Tracks breathing automatically" },
+      { name: "Pressure", dose: "4\u201320 cm H\u2082O", benefit: "Therapy range" },
+      { name: "Sound Level", dose: "28 dB", benefit: "Quiet for sleep" },
+      { name: "Screen", dose: "2.4\" colour", benefit: "User-friendly interface" },
+      { name: "Humidifier", dose: "H60 heated", benefit: "Integrated" },
+    ],
+    howToUse:
+      "Fill the humidifier with distilled water up to the mark, connect the hose and nasal mask, and start therapy at the pressure prescribed by your doctor. Do not tilt the machine while there is water in the humidifier.",
+    category: 'CPAP Machine',
+    badge: 'CPAP',
     capsules: 0,
   },
 ];

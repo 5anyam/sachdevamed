@@ -5,9 +5,9 @@
  * Every spec below is taken from the manufacturer artwork in the shared Drive
  * folder — do not change a value unless the artwork or datasheet changes.
  *
- * PRICES ARE NOT SET YET. `price: 0` makes the page render an "on request"
- * block with a WhatsApp/call CTA instead of Buy Now. Fill in `price` and `mrp`
- * (both in ₹) to switch a product over to normal checkout.
+ * Prices and MRPs follow the client's Amazon listings (Dec 2026). `price: 0`
+ * (JAY-10, no listing yet) renders an "on request" block with a WhatsApp/call
+ * CTA instead of Buy Now.
  */
 
 export interface SpecGroup {
@@ -74,10 +74,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 1,
     slug: 'longfian-jay-5-5-litres-medical-grade-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5',
+    name: 'LONGFIAN JAY-5 OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 5 Litre Medical Grade Oxygen Concentrator',
-    price: 24900,
-    mrp: 24900,
+    price: 28999, // Amazon listing price (Dec 2026)
+    mrp: 54999,
     badge: 'Best Seller',
     frame: 'square',
     gallery: g('jay-5', ['01.jpg', '02.jpg']),
@@ -187,10 +187,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 5,
     slug: 'longfian-jay-5cw-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5CW',
+    name: 'LONGFIAN JAY-5CW OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 5 Litre Medical Oxygen Concentrator',
-    price: 0, // TODO: selling price in ₹
-    mrp: 0, // TODO: MRP in ₹
+    price: 29999, // Amazon listing price (Dec 2026)
+    mrp: 49000,
     badge: 'Latest Model',
     frame: 'square',
     gallery: g('jay-5cw', ['03.jpg', '01.jpg', '02.jpg', '04.jpg', '06.jpg', '07.jpg', '08.jpg', '09.jpg', '10.jpg', '05.jpg']),
@@ -303,10 +303,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 6,
     slug: 'longfian-jay-5hw-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5HW',
+    name: 'LONGFIAN JAY-5HW OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 5 Litre Oxygen Concentrator with HEPA Filter & Nebuliser',
-    price: 0, // TODO: selling price in ₹
-    mrp: 0, // TODO: MRP in ₹
+    price: 29999, // Amazon listing price (Dec 2026)
+    mrp: 54999,
     badge: 'Purity On Display',
     frame: 'square',
     gallery: g('jay-5hw', ['05.jpg', '09.png', '01.jpg', '02.jpg', '03.jpg', '04.jpg', '06.jpg', '08.jpg', '07.jpg']),
@@ -418,10 +418,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 2,
     slug: 'longfian-jay-5aw-5-litres-medical-grade-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-5AW',
+    name: 'LONGFIAN JAY-5AW OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 5 Litre Medical Grade Oxygen Concentrator',
-    price: 24900,
-    mrp: 24900,
+    price: 28999, // Amazon listing price (Dec 2026)
+    mrp: 54999,
     badge: 'Most Convenient',
     frame: 'wide',
     gallery: g('jay-5aw', ['01.jpg', '02.jpg', '03.jpg', '04.jpg', '05.jpg', '06.jpg', '07.jpg', '08.jpg', '09.jpg']),
@@ -441,6 +441,15 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
       '*Digital display with all safety alarms',
     ],
     tagline: 'Designed for stable, long-duration oxygen therapy in home and clinical settings',
+    features: [
+      "Longfian is the World's biggest manufacturer for oxygen concentrators with over 25 years of experience. Warranty Period - 2 Years or 8000 working hours whichever is earlier - from more than 15 service centres all over India.",
+      "FDA, CE, ISO and CDSCO Approved with lifetime support for spare parts.",
+      "Powerful Compressor - Option for 24 hours/365 days continuous working. Its ultra-silent operation minimises disturbance, providing a peaceful environment for patients. All accessories are already included.",
+      "Oxygen concentrator 5 litres for home use - Oxygen machine for patient at home and hospital. This oxygen concentrator machine gives above 93% oxygen concentration at all flow level from 1 to 5 litres. Flow level of the machine can easily be adjusted from 1 to 5 litres as per patient requirement.",
+      "The inclusion of smooth-rolling castors enhances mobility, allowing for easy transportation within medical facilities or homes, ensuring accessibility and convenience.",
+      "Latest manufactured model with high quality HEPA filter. It filters surrounding air to deliver concentrated clean oxygen for people with respiratory issues like COPD, asthma or other lung diseases.",
+      "Advanced Technology: Longfian oxygen machine utilises latest molecular sieve technology to remove nitrogen from ambient air, delivering above 93% pure oxygen always.",
+    ],
     stats: [
       { val: '25+', lbl: 'Years of Experience', sub: 'Longfian — established 1999' },
       { val: '#1', lbl: 'Oxygen Concentrator Manufacturer in the World', sub: "Longfian is the world's biggest manufacturer of oxygen concentrators" },
@@ -523,10 +532,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 7,
     slug: 'longfian-b-1-oxygen-concentrator',
-    name: 'Longfian B-1',
+    name: 'LONGFIAN B-1 OXYGEN CONCENTRATOR',
     subtitle: 'Compact Adjustable-Flow Oxygen Concentrator',
-    price: 0, // TODO: selling price in ₹
-    mrp: 0, // TODO: MRP in ₹
+    price: 16999, // Amazon listing price (Dec 2026)
+    mrp: 19999,
     badge: '2 Litres',
     frame: 'square',
     gallery: g('b-1', ['08.jpg', '07.jpg', '01.jpg', '04.jpg', '02.jpg', '05.jpg', '06.jpg', '03.jpg']),
@@ -631,10 +640,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 8,
     slug: 'longfian-jay-3ew-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-3EW',
+    name: 'LONGFIAN JAY-3EW OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 3 Litre Light Weight Oxygen Concentrator',
-    price: 0, // TODO: selling price in ₹
-    mrp: 0, // TODO: MRP in ₹
+    price: 24999, // Amazon listing price (Dec 2026)
+    mrp: 24999,
     badge: '3 Litres',
     frame: 'square',
     gallery: g('jay-3ew', ['01.jpg']),
@@ -718,7 +727,7 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
   {
     id: 9,
     slug: 'longfian-jay-10-oxygen-concentrator',
-    name: 'Oxygen Concentrator JAY-10',
+    name: 'LONGFIAN JAY-10 OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 10 Litre Dual Flow Oxygen Concentrator',
     price: 0, // TODO: selling price in ₹
     mrp: 0, // TODO: MRP in ₹

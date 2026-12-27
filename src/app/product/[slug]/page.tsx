@@ -25,14 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${product.name} – ${product.tagline} | Sachdeva Medline`;
-  const description = `Buy ${product.name} online at ₹${product.price}. ${product.tagline}. CE, ISO, FDA, CDSCO & FAA certified. Free pan-India delivery. 2-year warranty.`;
+  const description = `Buy ${product.name} online at ₹${product.price.toLocaleString('en-IN')}. ${product.tagline}. Free pan-India delivery from Sachdeva Medline.`;
   const imageUrl = product.images[0];
   const canonical = `https://sachdevamedline.com/product/${product.slug}`;
 
   return {
     title,
     description,
-    keywords: [product.name, product.category, 'oxygen concentrator', 'India', 'buy online', 'Sachdeva Medline', 'Longfian'],
+    keywords: [product.name, product.category, 'India', 'buy online', 'Sachdeva Medline'],
     alternates: { canonical },
     openGraph: {
       type: 'website',
@@ -65,13 +65,13 @@ export default async function Page({ params }: Props) {
     '@context': 'https://schema.org/',
     '@type': 'Product',
     name: product.name,
-    description: `${product.tagline}. CE, ISO, FDA, CDSCO & FAA certified. Free pan-India delivery.`,
+    description: `${product.tagline}. Free pan-India delivery.`,
     image: product.images,
     url: canonical,
     sku: `SM-${product.id}`,
     brand: {
       '@type': 'Brand',
-      name: 'Longfian',
+      name: product.slug.startsWith('bmc-') ? 'BMC' : product.slug.includes('longfian') ? 'Longfian' : 'Sachdeva Medline',
     },
     seller: {
       '@type': 'Organization',

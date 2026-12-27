@@ -17,6 +17,7 @@ const ACC  = '#2D3748';
 const GREY = '#6B7280';
 const DARK = '#0F1117';
 const BG   = '#F8F9FA';
+const SELECT_BLUE = '#1E3A8A'; // battery option selector (client: dark blue)
 
 const PID   = 4;
 const PNAME = 'Longfian JAY-1000P';
@@ -94,11 +95,11 @@ const PROMOS_DOUBLE: Promo[] = [
   { src: '/products/jay-1000p/promo-3.jpeg', w: 1122, h: 1402, alt: 'Longfian JAY-1000P — Makes life and travel easy' },
 ];
 const PROMOS_SINGLE: Promo[] = [
-  { src: '/products/jay-1000p/hero.jpg', w: 1132, h: 1600, alt: 'Longfian JAY-1000P — Most selling portable oxygen concentrator in India' },
-  { src: '/products/jay-1000p/battery-options.jpg', w: 1132, h: 1600, alt: 'Longfian JAY-1000P — Single and double battery options' },
-  { src: '/products/jay-1000p/in-the-box-single.jpg', w: 1600, h: 1544, alt: 'Longfian JAY-1000P — In the box (single battery)' },
-  { src: '/products/jay-1000p/warranty.jpg', w: 1573, h: 1600, alt: 'Longfian JAY-1000P — Warranty and service centres' },
-  { src: '/products/jay-1000p/life-changer.jpg', w: 1297, h: 1600, alt: 'Longfian JAY-1000P — Breathe freely, live fully' },
+  // Client's single-battery versions (Drive, Dec 25). The single-battery versions of
+  // portable-pulse.jpeg and promo-3.jpeg are still pending from the client — add them here.
+  { src: '/products/jay-1000p/most-selling-single.jpg', w: 1159, h: 1357, alt: 'Longfian JAY-1000P — Most selling portable oxygen concentrator in India (single battery)' },
+  { src: '/products/jay-1000p/promo-1-single.jpg', w: 1254, h: 1254, alt: 'Longfian JAY-1000P — More breath, more life' },
+  { src: '/products/jay-1000p/promo-2-single.jpg', w: 1448, h: 1086, alt: 'Longfian JAY-1000P — Flight approved, travel light' },
 ];
 
 const galleryFor = (v: Variant) => [
@@ -505,7 +506,7 @@ export default function Jay1000PClient() {
                     const on = k === variantKey;
                     return (
                       <button key={k} onClick={() => setVariantKey(k)} aria-pressed={on}
-                        style={{ padding: '12px 10px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center', background: on ? DARK : '#fff', color: on ? '#fff' : DARK, border: `2px solid ${on ? DARK : '#CBD5E0'}`, transition: 'all 0.15s' }}>
+                        style={{ padding: '12px 10px', borderRadius: 10, cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center', background: on ? SELECT_BLUE : '#fff', color: on ? '#fff' : DARK, border: `2px solid ${on ? SELECT_BLUE : '#CBD5E0'}`, boxShadow: on ? '0 4px 14px rgba(30,58,138,0.28)' : 'none', transition: 'all 0.15s' }}>
                         <span style={{ display: 'block', fontSize: 18, lineHeight: 1 }}>{opt.icon}</span>
                         <span style={{ display: 'block', fontSize: 13, fontWeight: 800, marginTop: 6 }}>{opt.label}</span>
                         <span style={{ display: 'block', fontSize: 12, fontWeight: 600, marginTop: 2, opacity: 0.75 }}>₹{opt.price.toLocaleString('en-IN')}</span>

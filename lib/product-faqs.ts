@@ -177,6 +177,35 @@ const reclinerBed: FAQ[] = [
   },
 ];
 
+/* BMC BiPAP / CPAP machines — answers follow the Amazon listings (Dec 2026). */
+const bipapCpap: FAQ[] = [
+  {
+    question: 'What is the difference between a BiPAP and a CPAP machine?',
+    answer:
+      'A CPAP machine gives one steady air pressure, while a BiPAP gives a higher pressure when you breathe in and a lower pressure when you breathe out. The BMC G2S B25VT and B30VT are BiPAP machines that also include CPAP mode (modes CPAP, S, T and S/T). The BMC G2S A20 is an Auto CPAP that adjusts its pressure automatically by tracking your breathing. Please choose the machine and settings prescribed by your doctor.',
+  },
+  {
+    question: 'What comes in the box?',
+    answer:
+      'Every machine comes with the integrated humidifier, mask, tube, power cord and carry bag. The B25VT includes a full face mask. The B30VT also includes a memory card, extra filter and adapter. The A20 Auto CPAP includes an N4 nasal mask (medium), hose, adapter, filter, memory card and user manual.',
+  },
+  {
+    question: 'What is the pressure range?',
+    answer:
+      'BMC G2S B25VT: 4 to 25 cm H2O. BMC G2S B30VT: 4 to 30 cm H2O. BMC G2S A20 Auto CPAP: 4 to 20 cm H2O, with a sound level of about 28 dB.',
+  },
+  {
+    question: 'Can I move the machine with water in the humidifier?',
+    answer:
+      'No. Please do not move or tilt the machine while there is water inside the humidifier — empty it first.',
+  },
+  {
+    question: 'What warranty do I get?',
+    answer:
+      'The warranty is provided by Sachdeva Medline as mentioned on each product. For any support, kindly call or WhatsApp us on +91 98915 21090.',
+  },
+];
+
 const defaultFAQs: FAQ[] = [
   {
     question: 'Is this product covered under warranty?',
@@ -202,6 +231,7 @@ const defaultFAQs: FAQ[] = [
 
 export function getFAQsForProduct(productSlug: string): FAQ[] {
   const slug = productSlug.toLowerCase();
+  if (slug.includes('bipap') || slug.includes('cpap')) return bipapCpap;
   if (slug.includes('recliner') || slug.includes('bed')) return reclinerBed;
   if (slug.includes('1000p') || slug.includes('portable')) return portableOxygenConcentrator;
   if (slug.includes('oxygen') || slug.includes('concentrator') || slug.includes('longfian') || slug.includes('jay')) {
