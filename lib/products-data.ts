@@ -324,9 +324,9 @@ export const PRODUCTS: StaticProduct[] = [
     name: 'LONGFIAN JAY-10 OXYGEN CONCENTRATOR',
     shortName: 'LONGFIAN JAY-10 OXYGEN CONCENTRATOR',
     tagline: '10 litre dual flow concentrator — above 93% oxygen from 1 to 10 litres',
-    price: 0,
-    regularPrice: 0,
-    images: ['/products/jay-10/01.jpg'],
+    price: 45999, // Amazon listing price (Dec 2026)
+    regularPrice: 99000,
+    images: ['/products/jay-10/01.jpg', '/products/jay-10/02.jpg', '/products/jay-10/03.jpg', '/products/jay-10/04.jpg'],
     benefits: [
       'Above 93% oxygen concentration at all flow levels from 1 to 10 litres',
       'Dual flow — 2 patients can use at the same time',
@@ -363,13 +363,13 @@ export const PRODUCTS: StaticProduct[] = [
       "Integrated Humidifier: The device features a newly designed integrated humidifier for enhanced comfort during therapy.",
       "Targeted Tidal Volume: The G2S B30VT allows for targeted tidal volume delivery, ensuring optimal respiratory support.",
       "Professional Data Management: The device offers advanced data management capabilities / reports, enabling healthcare professionals to monitor and adjust therapy as needed. Real-time Display: The G2S B30VT provides a real-time display of parameter information, allowing for easy monitoring and adjustments.",
-      "3 Years Offsite Warranty by Sachdeva Medline. Very silent model - absolutely no disturbance.",
+      "2 Years Offsite Warranty by Sachdeva Medline. Very silent model - absolutely no disturbance.",
     ],
     ingredients: [
       { name: "Modes", dose: "CPAP, S, T, S/T", benefit: "Bi-level and CPAP therapy" },
       { name: "Pressure", dose: "4\u201330 cm H\u2082O", benefit: "Wide therapy range" },
       { name: "Humidifier", dose: "Integrated", benefit: "Comfort during therapy" },
-      { name: "Warranty", dose: "3 Years", benefit: "By Sachdeva Medline" },
+      { name: "Warranty", dose: "2 Years", benefit: "By Sachdeva Medline" },
     ],
     howToUse:
       "Fill the humidifier chamber with distilled water up to the mark, connect the tube and full face mask, and set the therapy mode and pressure as prescribed by your doctor. Do not move the machine while there is water in the humidifier.",
@@ -438,6 +438,7 @@ export const PRODUCTS: StaticProduct[] = [
       { name: "Sound Level", dose: "28 dB", benefit: "Quiet for sleep" },
       { name: "Screen", dose: "2.4\" colour", benefit: "User-friendly interface" },
       { name: "Humidifier", dose: "H60 heated", benefit: "Integrated" },
+      { name: "Warranty", dose: "2 Years", benefit: "By Sachdeva Medline" },
     ],
     howToUse:
       "Fill the humidifier with distilled water up to the mark, connect the hose and nasal mask, and start therapy at the pressure prescribed by your doctor. Do not tilt the machine while there is water in the humidifier.",

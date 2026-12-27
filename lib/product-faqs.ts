@@ -125,7 +125,7 @@ const homeOxygenConcentrator: FAQ[] = [
   {
     question: 'Is the warranty included?',
     answer:
-      "Yes. All Longfian oxygen concentrators sold by Sachdeva Medline come with a warranty of 2 years or 8,000 working hours, whichever is earlier, and we assist with all warranty claims from day one. Please retain the warranty card included with your product.",
+      "Yes. Longfian oxygen concentrators sold by Sachdeva Medline come with a warranty of 2 years or 8,000 working hours, whichever is earlier (the B-1 model has a 1 year warranty), and we assist with all warranty claims from day one. Please retain the warranty card included with your product.",
   },
   {
     question: 'Do you provide after-sales support and servicing?',
@@ -202,7 +202,7 @@ const bipapCpap: FAQ[] = [
   {
     question: 'What warranty do I get?',
     answer:
-      'The warranty is provided by Sachdeva Medline as mentioned on each product. For any support, kindly call or WhatsApp us on +91 98915 21090.',
+      'All BMC BiPAP and CPAP machines come with 2 years warranty by Sachdeva Medline. For any support, kindly call or WhatsApp us on +91 98915 21090.',
   },
 ];
 

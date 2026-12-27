@@ -6,8 +6,9 @@
  * folder — do not change a value unless the artwork or datasheet changes.
  *
  * Prices and MRPs follow the client's Amazon listings (Dec 2026). `price: 0`
- * (JAY-10, no listing yet) renders an "on request" block with a WhatsApp/call
- * CTA instead of Buy Now.
+ * renders an "on request" block with a WhatsApp/call CTA instead of Buy Now.
+ * Warranty (client, Dec 2026): B-1 is 1 year; every other concentrator is
+ * 2 years or 8,000 working hours, whichever is earlier.
  */
 
 export interface SpecGroup {
@@ -53,6 +54,8 @@ export interface ConcentratorProduct {
   /** Public paths. All images in one product share an aspect ratio. */
   gallery: string[];
   /** 'square' for 1:1 artwork, 'wide' for 970x600 artwork. */
+  /** Trust-grid warranty tile. Defaults to 2 years or 8,000 working hours. */
+  warranty?: { title: string; sub: string };
   frame: 'square' | 'wide';
   highlights: Highlight[];
   notes: string[];
@@ -537,6 +540,7 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
     price: 16999, // Amazon listing price (Dec 2026)
     mrp: 19999,
     badge: '2 Litres',
+    warranty: { title: '1 Year Warranty', sub: 'By Sachdeva Medline' },
     frame: 'square',
     gallery: g('b-1', ['08.jpg', '07.jpg', '01.jpg', '04.jpg', '02.jpg', '05.jpg', '06.jpg', '03.jpg']),
     highlights: [
@@ -611,7 +615,7 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
         rows: [
           ['Manufacturer', 'LONGFIAN'],
           ['India Partner', 'SACHDEVA MEDLINE (9891521090)'],
-          ['Warranty', '2 Years or 8,000 working hours, whichever is earlier'],
+          ['Warranty', '1 Year'],
           ['Service', 'Pan-India support'],
         ],
       },
@@ -729,11 +733,11 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
     slug: 'longfian-jay-10-oxygen-concentrator',
     name: 'LONGFIAN JAY-10 OXYGEN CONCENTRATOR',
     subtitle: 'Longfian 10 Litre Dual Flow Oxygen Concentrator',
-    price: 0, // TODO: selling price in ₹
-    mrp: 0, // TODO: MRP in ₹
+    price: 45999, // Amazon listing price (Dec 2026)
+    mrp: 99000,
     badge: '10 Litres',
     frame: 'square',
-    gallery: g('jay-10', ['01.jpg']),
+    gallery: g('jay-10', ['01.jpg', '02.jpg', '03.jpg', '04.jpg']),
     highlights: [
       { icon: '💨', title: '0 – 10 L/min Flow', sub: 'Above 93% oxygen at all flow levels from 1 to 10 litres' },
       { icon: '👥', title: 'Dual Flow', sub: '2 patients can use at the same time' },
@@ -748,14 +752,10 @@ export const CONCENTRATORS: ConcentratorProduct[] = [
     tagline: '10 litre oxygen concentrator for home and hospital — dual flow for 2 patients at the same time',
     features: [
       "25 Years of Experience - Longfian is the world's biggest manufacturer for oxygen concentrators with over 25 years of experience and having more than 15 service centres all over India",
-      "Longfian 10 Litres oxygen concentrator machine for patient at home and hospital. This oxygen concentrator machine gives above 93% oxygen concentration at all flow level from 1 to 10 litres.",
-      "Flow level of the machine can easily be adjusted from 0 to 10 litres as per patient requirement.",
-      "Latest manufactured superior quality - can be used 24 hours non stop. This oxygen concentrator machine ensures optimal respiratory support for patients.",
-      "Dual Flow - Option of 2 Patients Can Use At Same Time",
-      "For any queries/support/help you can contact Sachdeva Medline.",
-      "Lifetime support for spare parts - Reliable oxygen machine for home and hospital.",
-      "It has display, timer function, nebuliser and safety alarms function.",
-      "The inclusion of smooth-rolling castors enhances mobility, allowing for easy transportation within medical facilities or homes, ensuring accessibility and convenience.",
+      "Longfian 10 Litres oxygen concentrator machine for patient at home and hospital. This oxygen concentrator machine gives above 93% oxygen concentration at all flow level from 1 to 10 litres. It comes with 2 years or 8000 working hours warranty, whichever is earlier. Flow level of the machine can easily be adjusted from 0 to 10 litres as per patient requirement.",
+      "Latest manufactured superior quality - can be used 24 hours non stop. This oxygen concentrator machine ensures optimal respiratory support for patients. Dual Flow - Option of 2 Patients Can Use At Same Time",
+      "For any queries/support/help you can contact Sachdeva Medline. Lifetime support for spare parts - Reliable oxygen machine for home and hospital.",
+      "It has display, timer function, nebuliser and safety alarms function. The inclusion of smooth-rolling castors enhances mobility, allowing for easy transportation within medical facilities or homes, ensuring accessibility and convenience.",
       "It can be used as both options - oxygen concentrator 5 litre and oxygen concentrator 10 litre.",
       "All accessories are already included. Its ultra-silent operation minimises disturbance, providing a peaceful environment for patients.",
       "With inbuilt hepa filter to give you cleanest possible oxygen",

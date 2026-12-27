@@ -272,7 +272,7 @@ export default function ConcentratorProductPage({ product }: { product: Concentr
                 { icon: Truck, title: 'Free Delivery', sub: 'All over India' },
                 { icon: Package, title: 'Delivery Time', sub: '3–5 business days' },
                 { icon: RotateCcw, title: 'Easy Returns', sub: '7-Day Return Policy' },
-                { icon: ShieldCheck, title: '2 Years Warranty', sub: 'or 8,000 working hours, whichever is earlier' },
+                { icon: ShieldCheck, title: product.warranty?.title ?? '2 Years Warranty', sub: product.warranty?.sub ?? 'or 8,000 working hours, whichever is earlier' },
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 12px', background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 8 }}>
                   <item.icon style={{ width: 14, height: 14, color: ACC, flexShrink: 0, marginTop: 2 }} />
